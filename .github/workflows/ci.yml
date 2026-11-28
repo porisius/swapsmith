@@ -100,8 +100,17 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # the installers arrive in their own folders (dist/nsis, dist/msi, dist/deb…)
+      - name: Installers found
+        run: find dist -type f | sort
       - uses: softprops/action-gh-release@v2
         with:
           draft: true
           generate_release_notes: true
-          files: dist/*
+          fail_on_unmatched_files: true
+          files: |
+            dist/**/*.exe
+            dist/**/*.msi
+            dist/**/*.deb
+            dist/**/*.rpm
+            dist/**/*.AppImage
