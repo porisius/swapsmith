@@ -1,0 +1,647 @@
+{
+  "_read_me": [
+    "Every number Swapsmith uses to rank gear for a set. An item’s score is the sum, over its stats, of (stat amount × weight).",
+    "Weights are points per 1 of a stat, so a weight of 10 on Fast Cast means each 1% Fast Cast is worth 10 points.",
+    "A negative weight means less is better: damage taken, enmity on a healer, Blood Pact delay, recast.",
+    "Only the ratios inside one set matter: doubling every weight in a set ranks its gear the same.",
+    "Stats past a cap (see caps) score nothing; the stat names are listed under statNames.",
+    "Which set uses which weights: sets are matched by name (precast.FC, midcast.Cure, engaged, WS.Evisceration…), in profileDefault in app.js.",
+    "In the app, a set’s “Ranked for … · Adjust” shows the weights in use and lets you change them for that one set.",
+    "Change a number here, reload, and the ranking follows. Keep the file valid JSON (no trailing commas).",
+    "Food is ranked with consumable_weights.json, kept apart from these gear weights (some food roles borrow a set's weights from here)."
+  ],
+  "caps": {
+    "why": "In-game gear caps. Past these, more of the stat scores nothing (Blood Pact delay I and II are separate caps).",
+    "Fast Cast": 80,
+    "Haste": 26,
+    "Damage taken": 50,
+    "Blood Pact delay": 15,
+    "Blood Pact delay II": 15
+  },
+  "sets": {
+    "fc": {
+      "name": "Fast Cast",
+      "why": "Precast: only Fast Cast matters while you start casting.",
+      "weights": {"Fast Cast": 10}
+    },
+    "fcCure": {
+      "name": "Fast Cast · Cure",
+      "why": "Precast for Cure: Fast Cast, plus gear that cuts Cure casting time.",
+      "weights": {"Fast Cast": 10, "Cure casting time": -6}
+    },
+    "fcSong": {
+      "name": "Fast Cast · songs",
+      "why": "Precast for songs: Fast Cast, plus gear that cuts song casting time.",
+      "weights": {"Fast Cast": 10, "Song casting time": -8}
+    },
+    "fcEle": {
+      "name": "Fast Cast · elemental",
+      "why": "Precast for elemental magic: Fast Cast, plus elemental casting time.",
+      "weights": {"Fast Cast": 10, "Elemental magic casting time": -6}
+    },
+    "fcHeal": {
+      "name": "Fast Cast · healing",
+      "why": "Precast for healing magic: Fast Cast, plus healing casting time.",
+      "weights": {"Fast Cast": 10, "Healing magic casting time": -6}
+    },
+    "fr": {
+      "name": "Fast recast",
+      "why": "Spells whose effect gear can’t improve (Raise, Warp, -na spells): finish fast and stay safe. Fast Cast still lowers recast; Haste lowers recast.",
+      "weights": {"Fast Cast": 4, "Haste": 5, "Damage taken": -3}
+    },
+    "cure": {
+      "name": "Cure potency",
+      "why": "Cure potency (I and II) leads; MND and VIT add a little to the amount, less enmity keeps the healer alive.",
+      "weights": {"Elemental affinity": 10, "Cure potency": 10, "Cure potency II": 10, "MND": 1, "VIT": 0.5, "Healing magic skill": 0.5, "Conserve MP": 0.3, "Enmity": -1.5, "Fast Cast": 0.5, "Haste": 0.5, "Damage taken": -1}
+    },
+    "heal": {
+      "name": "Healing magic skill",
+      "why": "Healing magic skill (the -na spells, Cursna).",
+      "weights": {"Healing magic skill": 2, "Fast Cast": 1, "Haste": 1, "Cursna success": 5}
+    },
+    "cursna": {
+      "name": "Cursna",
+      "why": "Cursna success rate gear leads; healing magic skill also raises it.",
+      "weights": {"Cursna success": 15, "Healing magic skill": 2, "Fast Cast": 1, "Haste": 1}
+    },
+    "enh": {
+      "name": "Enhancing · duration",
+      "why": "Enhancing duration leads (Haste, Protect, Shell…); skill only matters for a few spells.",
+      "weights": {"Enhancing magic duration": 5, "Enhancing magic skill": 1.5, "Fast Cast": 1, "Haste": 1}
+    },
+    "enhSkill": {
+      "name": "Enhancing · skill",
+      "why": "Spells whose strength comes from Enhancing skill: Phalanx, Bar-spells, Temper, En-spells, Gain-.",
+      "weights": {"Enhancing magic skill": 3, "Enhancing magic duration": 2, "Phalanx": 12, "Fast Cast": 1}
+    },
+    "regen": {
+      "name": "Regen potency",
+      "why": "Regen potency, then duration.",
+      "weights": {"Regen potency": 6, "Regen duration": 2, "Enhancing magic duration": 4, "Enhancing magic skill": 0.5}
+    },
+    "refresh": {
+      "name": "Refresh potency",
+      "why": "Refresh potency, then duration.",
+      "weights": {"Refresh potency": 12, "Enhancing magic duration": 5, "Enhancing magic skill": 0.5}
+    },
+    "stoneskin": {
+      "name": "Stoneskin",
+      "why": "Stoneskin amount gear, then MND and skill (Stoneskin scales with both).",
+      "weights": {"Stoneskin amount": 8, "MND": 1, "Enhancing magic skill": 1, "Enhancing magic duration": 2}
+    },
+    "aquaveil": {
+      "name": "Aquaveil",
+      "why": "Aquaveil: gear that adds interruptions blocked.",
+      "weights": {"Aquaveil": 30, "Enhancing magic duration": 3}
+    },
+    "enf": {
+      "name": "Enfeebling",
+      "why": "Enfeebling, when the set doesn’t say which spell: accuracy and skill, MND and INT split by which enfeebles your job can cast.",
+      "weights": {"Magic accuracy": 2, "Enfeebling magic skill": 2, "MND": 0.8, "INT": 0.8, "Enfeebling magic effect": 5}
+    },
+    "enfMnd": {
+      "name": "Enfeebling · MND",
+      "why": "MND enfeebles (Slow, Paralyze, Addle, Dia…): magic accuracy, skill, MND.",
+      "weights": {"Magic accuracy": 2, "Enfeebling magic skill": 2, "MND": 1.2, "Enfeebling magic effect": 5}
+    },
+    "enfInt": {
+      "name": "Enfeebling · INT",
+      "why": "INT enfeebles (Blind, Gravity, Sleep, Bind, Break…): magic accuracy, skill, INT.",
+      "weights": {"Magic accuracy": 2, "Enfeebling magic skill": 2, "INT": 1.2, "Enfeebling magic effect": 5}
+    },
+    "ele": {
+      "name": "Elemental damage",
+      "why": "Elemental damage: Magic Attack Bonus and Magic Damage lead, INT and magic accuracy follow.",
+      "weights": {"Elemental affinity": 3, "Magic attack bonus": 3, "Magic damage": 1.5, "INT": 1, "Magic accuracy": 1, "Elemental magic skill": 0.5, "Magic burst damage": 0.5, "Magic critical hit rate": 1}
+    },
+    "mb": {
+      "name": "Magic burst",
+      "why": "Magic burst: Magic Burst Damage (I and II), then damage stats.",
+      "weights": {"Elemental affinity": 2, "Magic burst damage": 6, "Magic burst damage II": 7, "Magic attack bonus": 2, "Magic damage": 1, "INT": 0.8, "Magic accuracy": 1}
+    },
+    "dark": {
+      "name": "Dark magic",
+      "why": "Dark magic in general: skill and magic accuracy.",
+      "weights": {"Elemental affinity": 1.5, "Dark magic skill": 2, "Magic accuracy": 1.5, "INT": 1, "Drain and Aspir potency": 6, "Fast Cast": 0.5}
+    },
+    "drain": {
+      "name": "Drain / Aspir",
+      "why": "Drain and Aspir: gear that raises the amount drained leads.",
+      "weights": {"Elemental affinity": 6, "Drain and Aspir potency": 8, "Dark magic skill": 2, "Magic accuracy": 1, "INT": 0.5}
+    },
+    "stun": {
+      "name": "Stun",
+      "why": "Stun has no potency: it has to land (magic accuracy) and recast fast.",
+      "weights": {"Magic accuracy": 2, "Dark magic skill": 1, "Fast Cast": 3, "Haste": 3, "INT": 0.5}
+    },
+    "divine": {
+      "name": "Divine magic",
+      "why": "Divine magic (Banish, Holy, Repose): skill, MND, accuracy and damage.",
+      "weights": {"Elemental affinity": 2, "Divine magic skill": 2, "MND": 1, "Magic accuracy": 1.5, "Magic attack bonus": 1}
+    },
+    "enmity": {
+      "name": "Enmity",
+      "why": "Enmity: as much hate as possible without dying.",
+      "weights": {"Enmity": 5, "HP": 0.05, "Damage taken": -2, "Fast Cast": 1}
+    },
+    "nin": {
+      "name": "Ninjutsu",
+      "why": "Ninjutsu in general: skill and accuracy.",
+      "weights": {"Ninjutsu skill": 2, "Magic accuracy": 1, "Haste": 1}
+    },
+    "ninEle": {
+      "name": "Elemental ninjutsu",
+      "why": "Elemental ninjutsu (Katon, Hyoton…): same as elemental magic, plus ninjutsu skill.",
+      "weights": {"Elemental affinity": 3, "Magic attack bonus": 3, "Magic damage": 1.5, "INT": 1, "Magic accuracy": 1, "Ninjutsu skill": 1}
+    },
+    "ninDebuff": {
+      "name": "Ninjutsu debuff",
+      "why": "Ninjutsu debuffs (Kurayami, Hojo, Jubaku…): they need to land.",
+      "weights": {"Magic accuracy": 2, "Ninjutsu skill": 2, "INT": 0.5}
+    },
+    "ninBuff": {
+      "name": "Ninjutsu buff",
+      "why": "Ninjutsu buffs (Tonko, Monomi, Migawari…): recast, plus skill for Migawari.",
+      "weights": {"Ninjutsu skill": 2, "Haste": 3, "Fast Cast": 1}
+    },
+    "utsu": {
+      "name": "Utsusemi",
+      "why": "Utsusemi: recast, mostly.",
+      "weights": {"Fast Cast": 3, "Haste": 4, "Damage taken": -3, "Ninjutsu skill": 0.5}
+    },
+    "song": {
+      "name": "Song potency",
+      "why": "Song potency: All Songs +N leads by far, duration next; the instrument is added on top for Bards.",
+      "weights": {"All songs": 25, "Song duration": 4, "CHR": 0.5, "Singing skill": 0.5, "Wind instrument skill": 0.5, "String instrument skill": 0.5}
+    },
+    "songDebuff": {
+      "name": "Song debuff",
+      "why": "Song debuffs (Lullaby, Threnody, Elegy…): they need to land, so magic accuracy, CHR and singing/instrument skill.",
+      "weights": {"Magic accuracy": 2, "CHR": 1.2, "Singing skill": 1, "Wind instrument skill": 0.8, "String instrument skill": 0.8, "All songs": 6}
+    },
+    "songRecast": {
+      "name": "Song recast",
+      "why": "Song recast and the dummy song: get it cast and get out.",
+      "weights": {"Fast Cast": 5, "Haste": 5, "Song casting time": -3, "Song recast": -5}
+    },
+    "blueP": {
+      "name": "Blue magic · physical",
+      "why": "Physical blue magic: STR and DEX modifiers, accuracy, attack, crits.",
+      "weights": {"STR": 1, "DEX": 0.8, "Accuracy": 0.6, "Attack": 0.6, "Blue magic skill": 0.5, "Critical hit rate": 2}
+    },
+    "blueM": {
+      "name": "Blue magic · magical",
+      "why": "Magical blue magic: same as elemental damage, plus blue magic skill.",
+      "weights": {"Elemental affinity": 3, "Magic attack bonus": 3, "Magic damage": 1.5, "INT": 1, "Magic accuracy": 1, "Blue magic skill": 0.5}
+    },
+    "blueAcc": {
+      "name": "Blue magic · accuracy",
+      "why": "Blue magic debuffs: magic accuracy and skill.",
+      "weights": {"Magic accuracy": 2, "Blue magic skill": 1.5, "INT": 0.3}
+    },
+    "blueBreath": {
+      "name": "Blue magic · breath",
+      "why": "Breath blue magic: damage follows your HP.",
+      "weights": {"HP": 0.1, "Magic attack bonus": 2, "Magic accuracy": 1, "Blue magic skill": 0.5}
+    },
+    "blueHeal": {
+      "name": "Blue magic · healing",
+      "why": "Healing blue magic (Magic Fruit…): like Cure.",
+      "weights": {"Elemental affinity": 10, "Cure potency": 10, "Cure potency II": 8, "MND": 1, "VIT": 1, "Blue magic skill": 0.5}
+    },
+    "blueBuff": {
+      "name": "Blue magic · skill",
+      "why": "Blue magic buffs whose effect follows skill (Occultation, Diamondhide…).",
+      "weights": {"Blue magic skill": 3, "Fast Cast": 1, "Haste": 1}
+    },
+    "blueRecast": {
+      "name": "Blue magic · buffs (recast)",
+      "why": "Blue magic buffs: recast.",
+      "weights": {"Haste": 3, "Fast Cast": 2, "Blue magic skill": 0.3, "Conserve MP": 0.5}
+    },
+    "learn": {
+      "name": "Blue magic learning",
+      "why": "Gear that helps you learn blue magic.",
+      "weights": {"Blue magic learning": 10}
+    },
+    "geo": {
+      "name": "Geomancy",
+      "why": "Geomancy: Geomancy skill leads (with the Handbell’s skill), Indi- duration counts, and luopan HP counts for Geo- spells.",
+      "weights": {"Geomancy": 12, "Geomancy skill": 2, "Handbell skill": 2, "Indi- duration": 3, "Conserve MP": 0.5, "Pet: HP": 0.02}
+    },
+    "summ": {
+      "name": "Summoning magic",
+      "why": "Summoning magic: skill and Blood Pact delay.",
+      "weights": {"Summoning magic skill": 3, "Blood Pact delay": -6, "Blood Pact delay II": -6}
+    },
+    "bpPre": {
+      "name": "Blood Pact delay",
+      "why": "Before a Blood Pact: only Blood Pact delay (each capped at 15).",
+      "weights": {"Blood Pact delay": -10, "Blood Pact delay II": -10, "Summoning magic skill": 0.5}
+    },
+    "bpPhys": {
+      "name": "Physical Blood Pact",
+      "why": "Physical Blood Pacts: Blood Pact damage, then the avatar’s attack and accuracy.",
+      "weights": {"Blood Pact damage": 10, "Pet: Attack": 1, "Pet: Accuracy": 0.8, "Summoning magic skill": 0.5}
+    },
+    "bpMag": {
+      "name": "Magical Blood Pact",
+      "why": "Magical Blood Pacts: Blood Pact damage, then the avatar’s Magic Attack Bonus and accuracy.",
+      "weights": {"Blood Pact damage": 10, "Pet: Magic attack bonus": 3, "Pet: Magic accuracy": 1.2, "Pet: Magic damage": 1, "Summoning magic skill": 0.5}
+    },
+    "bpRage": {
+      "name": "Blood Pact: Rage",
+      "why": "Blood Pact: Rage when the set doesn’t say physical or magical: a mix of both.",
+      "weights": {"Blood Pact damage": 10, "Pet: Attack": 0.6, "Pet: Magic attack bonus": 1.5, "Pet: Accuracy": 0.5, "Pet: Magic accuracy": 0.5, "Summoning magic skill": 0.5}
+    },
+    "bpWard": {
+      "name": "Ward Blood Pact",
+      "why": "Ward Blood Pacts: skill (makes buffs stronger and debuffs land).",
+      "weights": {"Summoning magic skill": 3, "Pet: Magic accuracy": 1.5}
+    },
+    "bpDebuff": {
+      "name": "Debuff Blood Pact",
+      "why": "Debuff Blood Pacts: they need to land.",
+      "weights": {"Pet: Magic accuracy": 3, "Summoning magic skill": 3}
+    },
+    "perp": {
+      "name": "Avatar perpetuation",
+      "why": "Avatar out and idle: Avatar perpetuation cost (MP it drains each tick) leads; Refresh pays for the rest.",
+      "weights": {"Avatar perpetuation cost": -15, "Refresh": 15, "Damage taken": -4, "Summoning magic skill": 0.5, "Pet: Damage taken": -3, "Pet: Regen": 2}
+    },
+    "petPhys": {
+      "name": "Pet physical",
+      "why": "Pet physical attacks: the pet’s attack, accuracy, multi-hit and crits.",
+      "weights": {"Pet: Attack": 1, "Pet: Accuracy": 0.8, "Pet: Ranged accuracy": 0.4, "Pet: Double attack": 5, "Pet: Critical hit rate": 3, "Pet: Haste": 2, "Pet: Store TP": 1, "Pet: Weapon skill damage": 6}
+    },
+    "petMag": {
+      "name": "Pet magic",
+      "why": "Pet magic: the pet’s Magic Attack Bonus and accuracy.",
+      "weights": {"Pet: Magic attack bonus": 3, "Pet: Magic accuracy": 1.2, "Pet: INT": 0.5, "Pet: Magic damage": 1}
+    },
+    "petIdle": {
+      "name": "Pet idle",
+      "why": "Pet idle: keep the pet alive, and you too.",
+      "weights": {"Pet: Damage taken": -8, "Pet: Regen": 4, "Damage taken": -6, "Pet: Haste": 0.5, "Refresh": 5}
+    },
+    "petEngaged": {
+      "name": "Pet engaged",
+      "why": "Pet engaged: the pet’s offence, while staying safe.",
+      "weights": {"Pet: Accuracy": 1, "Pet: Attack": 1, "Pet: Haste": 4, "Pet: Double attack": 5, "Pet: Store TP": 1, "Damage taken": -3, "Pet: Damage taken": -4}
+    },
+    "breath": {
+      "name": "Wyvern breath",
+      "why": "Wyvern breath: follows the wyvern’s HP (and yours, for healing breath).",
+      "weights": {"Pet: HP": 0.3, "HP": 0.1}
+    },
+    "waltz": {
+      "name": "Waltz",
+      "why": "Waltz potency, then CHR and VIT (both raise the amount).",
+      "weights": {"Waltz potency": 10, "CHR": 1, "VIT": 0.6}
+    },
+    "step": {
+      "name": "Step",
+      "why": "Steps: they need to land, and recast.",
+      "weights": {"Accuracy": 2, "Haste": 2, "Store TP": 1}
+    },
+    "flourish": {
+      "name": "Flourish",
+      "why": "Flourishes: they need to land.",
+      "weights": {"Accuracy": 1.5, "Magic accuracy": 2}
+    },
+    "samba": {
+      "name": "Samba",
+      "why": "Sambas: no stat makes them better; only gear that names them.",
+      "weights": {
+
+      }
+    },
+    "jig": {
+      "name": "Jig",
+      "why": "Jigs: no stat makes them better; only gear that names them.",
+      "weights": {
+
+      }
+    },
+    "roll": {
+      "name": "Phantom Roll",
+      "why": "Phantom Roll: lower roll delay; Phantom Roll +N gear is added by name.",
+      "weights": {"Phantom Roll delay": -8}
+    },
+    "qd": {
+      "name": "Quick Draw",
+      "why": "Quick Draw: Quick Draw damage, Magic Attack Bonus, AGI and magic accuracy.",
+      "weights": {"Elemental affinity": 3, "Quick Draw damage": 6, "Magic attack bonus": 3, "AGI": 1, "Magic accuracy": 1.2, "Magic damage": 1}
+    },
+    "snap": {
+      "name": "Snapshot",
+      "why": "Ranged precast: Snapshot, then Rapid Shot.",
+      "weights": {"Snapshot": 10, "Rapid Shot": 6}
+    },
+    "ramid": {
+      "name": "Ranged midcast",
+      "why": "Ranged midcast: ranged attack and accuracy, AGI, Store TP and crits.",
+      "weights": {"Ranged attack": 1, "Ranged accuracy": 0.8, "AGI": 0.6, "Store TP": 2, "Critical hit rate": 3, "Recycle": 0.5}
+    },
+    "ja": {
+      "name": "Job ability",
+      "why": "A job ability with no stat behind it: only gear that names it.",
+      "weights": {
+
+      }
+    },
+    "th": {
+      "name": "Treasure Hunter",
+      "why": "Treasure Hunter: nothing else.",
+      "weights": {"Treasure Hunter": 40}
+    },
+    "kiting": {
+      "name": "Movement",
+      "why": "Movement speed: nothing else.",
+      "weights": {"Movement speed": 15}
+    },
+    "resting": {
+      "name": "Resting",
+      "why": "Resting (/heal): HP and MP recovered while resting, plus Refresh and Regen.",
+      "weights": {"MP recovered while resting": 5, "HP recovered while resting": 2, "Refresh": 20, "Regen": 3}
+    },
+    "pdt": {
+      "name": "Physical defense",
+      "why": "Physical defense: damage taken and physical damage taken, then defense and evasion.",
+      "weights": {"Damage taken": -10, "Physical damage taken": -10, "Physical damage taken II": -10, "Defense": 0.05, "HP": 0.03, "Evasion": 0.1}
+    },
+    "mdt": {
+      "name": "Magic defense",
+      "why": "Magic defense: damage taken and magic damage taken, then magic evasion and magic defense bonus.",
+      "weights": {"Damage taken": -10, "Magic damage taken": -10, "Magic damage taken II": -10, "Magic evasion": 0.4, "Magic defense bonus": 3}
+    },
+    "doom": {
+      "name": "Doom",
+      "why": "Doom: gear that raises Cursna received (and Holy Water) rates.",
+      "weights": {"Cursna success": 20}
+    },
+    "generic": {
+      "name": "General",
+      "why": "A set Swapsmith can’t place: a little safety and Haste.",
+      "weights": {"Damage taken": -2, "Haste": 1}
+    }
+  },
+  "engaged": {
+    "why": "Engaged (TP) sets. base is every job’s starting point; the entries after it are added on top when they apply.",
+    "base": {"Weapon damage per delay": 1, "Store TP": 3.5, "Double attack": 5, "Triple attack": 7, "Quadruple attack": 9, "Accuracy": 0.5, "Haste": 4.5, "Attack": 0.3, "Critical hit rate": 1.5, "Damage taken": -1.5, "Physical damage taken": -1, "STR": 0.25, "DEX": 0.5, "Defense": 0.02},
+    "dualWield": {
+      "why": "Dual Wield weight: NIN DNC THF BLU COR care more; a set named DW or Melee more still.",
+      "dwJobs": 2.5,
+      "otherJobs": 1,
+      "dwSet": 4
+    },
+    "jobs": {
+      "why": "Job extras: MNK counters and kicks and uses Martial Arts; SAM gets Zanshin and builds TP from Store TP; THF keeps some Treasure Hunter.",
+      "MNK": {"Counter": 1, "Kick attacks": 1, "Martial Arts": 2.5},
+      "SAM": {"Zanshin": 1, "Store TP": 4.5},
+      "THF": {"Treasure Hunter": 4}
+    },
+    "pet": {
+      "why": "A set named Pet or PetTank: the pet’s offence and safety count too.",
+      "weights": {"Pet: Attack": 0.5, "Pet: Accuracy": 0.5, "Pet: Damage taken": -3}
+    },
+    "tank": {
+      "why": "Tanks (PLD, RUN, and any set named Tank or Yonin): enmity, defense and damage taken; these replace the matching base numbers.",
+      "weights": {"Enmity": 2.5, "Defense": 0.15, "VIT": 0.4, "HP": 0.08, "Damage taken": -6, "Physical damage taken": -5, "Magic damage taken": -3, "Magic evasion": 0.1, "Weapon damage per delay": 0.5, "Store TP": 1.5, "Double attack": 2, "Triple attack": 3, "Quadruple attack": 4, "Haste": 3}
+    },
+    "ninTank": {
+      "why": "NIN tanking (Yonin): Utsusemi soaks the hits, so evasion, AGI and Haste (faster recasts) matter more than defense. Replaces the matching tank numbers.",
+      "weights": {"Evasion": 0.6, "AGI": 0.4, "Defense": 0.05, "VIT": 0.15, "Haste": 5}
+    },
+    "innin": {
+      "why": "A set named Innin: NIN damage stance, crits from behind. Replaces the matching numbers.",
+      "weights": {"Critical hit rate": 3, "Critical hit damage": 2, "DEX": 0.8, "Accuracy": 0.7}
+    }
+  },
+  "idle": {
+    "why": "Idle sets. Mages want Refresh; everyone else wants to stay alive. Mages are WHM BLM RDM BRD SMN SCH GEO; hybrid jobs (PLD RUN BLU DRK) get more Refresh than the rest.",
+    "mage": {"Refresh": 40, "Damage taken": -8, "Physical damage taken": -6, "Magic damage taken": -4, "Magic evasion": 0.15, "Regen": 3, "MP": 0.05, "Movement speed": 1},
+    "other": {"Damage taken": -10, "Physical damage taken": -8, "Magic damage taken": -5, "Magic evasion": 0.2, "Regen": 5, "Evasion": 0.05, "HP": 0.03, "Defense": 0.05, "Movement speed": 1},
+    "refreshHybrid": 15,
+    "refreshOther": 6,
+    "town": {
+      "why": "Idle in town: nothing can hurt you, so movement speed; a little Refresh and Regen only break ties.",
+      "weights": {"Movement speed": 12, "Refresh": 0.4, "Regen": 0.2}
+    },
+    "mounted": {
+      "why": "On a mount: mostly looks.",
+      "weights": {"Movement speed": 1, "Damage taken": -2}
+    },
+    "refreshSet": {
+      "why": "A set named Refresh or MP (or latent_refresh): Refresh weight becomes this.",
+      "refresh": 50
+    }
+  },
+  "special": {
+    "why": "Sets that switch in at low MP or HP (set by rules).",
+    "lowmp": {
+      "name": "Low MP · Refresh",
+      "weights": {"Refresh": 50, "MP": 0.02, "Damage taken": -3, "Physical damage taken": -2}
+    },
+    "lowhp": {
+      "name": "Low HP · Regen",
+      "weights": {"Regen": 30, "HP": 0.05, "Damage taken": -4, "Physical damage taken": -3, "Magic damage taken": -2}
+    }
+  },
+  "modifiers": {
+    "why": "Words in a set’s name that change its weights, added on top of whatever the set started with.",
+    "accuracy": {
+      "why": "Acc / WSAcc / Accuracy: accuracy and ranged accuracy become (weight or 0.3) × times + plus; magic accuracy × maccTimes.",
+      "times": 2.5,
+      "plus": 0.5,
+      "start": 0.3,
+      "maccTimes": 1.5
+    },
+    "resistant": {
+      "why": "Resistant: magic accuracy becomes (weight or 1) × times + plus.",
+      "times": 2,
+      "plus": 1,
+      "start": 1
+    },
+    "physicalDefense": {
+      "why": "PDT / DT / Hybrid in the name (not a defense or idle set): add these.",
+      "weights": {"Damage taken": -8, "Physical damage taken": -6}
+    },
+    "magicDefense": {
+      "why": "MDT in the name (not a defense set): add these.",
+      "weights": {"Damage taken": -6, "Magic damage taken": -6}
+    },
+    "burst": {
+      "why": "MB / Burst in the name (not already a burst set): add these.",
+      "weights": {"Magic burst damage": 6, "Magic burst damage II": 7}
+    }
+  },
+  "tankExtras": {
+    "why": "Tanks need hate and to stay alive in more than their engaged set; these are added on top for PLD, RUN and Tank/Yonin sets.",
+    "defense": {
+      "weights": {"Enmity": 1.5, "Defense": 0.1, "VIT": 0.3, "HP": 0.05}
+    },
+    "idle": {
+      "weights": {"Defense": 0.08, "HP": 0.04, "VIT": 0.15}
+    },
+    "jobAbility": {
+      "why": "Job abilities (not Chivalry or Divine Emblem): enmity.",
+      "weights": {"Enmity": 5, "HP": 0.03}
+    },
+    "magic": {
+      "why": "Cures, enhancing, Flash and the like: enmity and spell interruption down. Enmity sets keep their own enmity.",
+      "weights": {"Enmity": 1.5, "Spell interruption rate down": 1.5, "HP": 0.03}
+    }
+  },
+  "weaponSkills": {
+    "why": "Weapon skill sets. Each weapon skill’s type, stat modifiers and hits come from LandSandBoat’s own scripts (wsx in meta.json); the type picks a base below.",
+    "types": {
+      "p": {
+        "name": "physical, WS damage",
+        "weights": {"Weapon damage": 0.4, "Weapon skill damage": 10, "Attack": 0.7, "Accuracy": 0.35, "TP bonus": 0.02}
+      },
+      "c": {
+        "name": "critical hit",
+        "weights": {"Weapon damage": 0.4, "Critical hit rate": 7, "Critical hit damage": 7, "Weapon skill damage": 3, "Attack": 0.6, "Accuracy": 0.35, "TP bonus": 0.01}
+      },
+      "m": {
+        "name": "multi-hit",
+        "weights": {"Weapon damage": 0.4, "Double attack": 5, "Triple attack": 7, "Quadruple attack": 10, "Weapon skill damage": 3, "Attack": 0.7, "Accuracy": 0.4}
+      },
+      "x": {
+        "name": "magical",
+        "weights": {"Weapon damage": 0.2, "Magic attack bonus": 3, "Magic damage": 1.2, "Weapon skill damage": 9, "Magic accuracy": 0.6, "TP bonus": 0.02}
+      },
+      "r": {
+        "name": "ranged",
+        "weights": {"Weapon damage": 0.4, "Weapon skill damage": 10, "Ranged attack": 0.7, "Ranged accuracy": 0.4, "TP bonus": 0.02}
+      }
+    },
+    "modifierPoints": {
+      "why": "Each 100% of a stat modifier adds this much weight to that stat (Aeolian Edge’s 40% DEX adds 0.4 × 3 = 1.2).",
+      "per100": 3
+    },
+    "rangedCrit": {
+      "why": "Ranged critical weapon skills (Jishnu’s Radiance…): these replace the matching numbers.",
+      "weights": {"Critical hit rate": 6, "Critical hit damage": 6, "Weapon skill damage": 4}
+    },
+    "rangedHybrid": {
+      "why": "Ranged hybrid weapon skills (Flaming Arrow…): add magic damage.",
+      "weights": {"Magic attack bonus": 0.8, "Magic accuracy": 0.3}
+    }
+  },
+  "statNames": {
+    "why": "The stat names used above, and the short code Swapsmith uses for each inside the app and in item data. A pet stat is \"Pet: \" and the name. Rename a stat here and above together, or the ranking can’t find it.",
+    "learn": "Blue magic learning",
+    "hp": "HP",
+    "mp": "MP",
+    "str": "STR",
+    "dex": "DEX",
+    "vit": "VIT",
+    "agi": "AGI",
+    "int": "INT",
+    "mnd": "MND",
+    "chr": "CHR",
+    "acc": "Accuracy",
+    "atk": "Attack",
+    "racc": "Ranged accuracy",
+    "ratk": "Ranged attack",
+    "macc": "Magic accuracy",
+    "mab": "Magic attack bonus",
+    "mdmg": "Magic damage",
+    "eva": "Evasion",
+    "meva": "Magic evasion",
+    "mdb": "Magic defense bonus",
+    "haste": "Haste",
+    "mbd": "Magic burst damage",
+    "mbd2": "Magic burst damage II",
+    "scb": "Skillchain bonus",
+    "dt": "Damage taken",
+    "pdt": "Physical damage taken",
+    "pdt2": "Physical damage taken II",
+    "mdt": "Magic damage taken",
+    "mdt2": "Magic damage taken II",
+    "bdt": "Breath damage taken",
+    "fc": "Fast Cast",
+    "sird": "Spell interruption rate down",
+    "cp": "Cure potency",
+    "cp2": "Cure potency II",
+    "cct": "Cure casting time",
+    "wsd": "Weapon skill damage",
+    "wsacc": "Weapon skill accuracy",
+    "stp": "Store TP",
+    "da": "Double attack",
+    "ta": "Triple attack",
+    "qa": "Quadruple attack",
+    "crit": "Critical hit rate",
+    "critd": "Critical hit damage",
+    "dw": "Dual Wield",
+    "sb": "Subtle Blow",
+    "sb2": "Subtle Blow II",
+    "refresh": "Refresh",
+    "regen": "Regen",
+    "regain": "Regain",
+    "enmity": "Enmity",
+    "cmp": "Conserve MP",
+    "enhdur": "Enhancing magic duration",
+    "enh": "Enhancing magic skill",
+    "enf": "Enfeebling magic skill",
+    "ele": "Elemental magic skill",
+    "dark": "Dark magic skill",
+    "heal": "Healing magic skill",
+    "divine": "Divine magic skill",
+    "sing": "Singing skill",
+    "wind": "Wind instrument skill",
+    "string": "String instrument skill",
+    "nin": "Ninjutsu skill",
+    "blue": "Blue magic skill",
+    "summ": "Summoning magic skill",
+    "geo": "Geomancy skill",
+    "bell": "Handbell skill",
+    "sct": "Song casting time",
+    "songs": "All songs",
+    "songdur": "Song duration",
+    "geomancy": "Geomancy",
+    "indidur": "Indi- duration",
+    "bpd": "Blood Pact damage",
+    "bpdelay": "Blood Pact delay",
+    "bpdelay2": "Blood Pact delay II",
+    "perp": "Avatar perpetuation cost",
+    "move": "Movement speed",
+    "snap": "Snapshot",
+    "rapid": "Rapid Shot",
+    "recycle": "Recycle",
+    "tpb": "TP bonus",
+    "waltz": "Waltz potency",
+    "th": "Treasure Hunter",
+    "counter": "Counter",
+    "kick": "Kick attacks",
+    "ma": "Martial Arts",
+    "phalanx": "Phalanx",
+    "regenp": "Regen potency",
+    "drain": "Drain and Aspir potency",
+    "elect": "Elemental magic casting time",
+    "mcrit": "Magic critical hit rate",
+    "rolldelay": "Phantom Roll delay",
+    "qd": "Quick Draw damage",
+    "stoneskin": "Stoneskin amount",
+    "cursna": "Cursna success",
+    "aquaveil": "Aquaveil",
+    "refreshp": "Refresh potency",
+    "regendur": "Regen duration",
+    "hct": "Healing magic casting time",
+    "hmp": "MP recovered while resting",
+    "hhp": "HP recovered while resting",
+    "zanshin": "Zanshin",
+    "def": "Defense",
+    "enspell": "Enspell damage",
+    "enfeff": "Enfeebling magic effect",
+    "songrecast": "Song recast",
+    "aff": "Elemental affinity",
+    "dmg": "Weapon damage",
+    "delay": "Weapon delay",
+    "hpp": "HP %",
+    "mpp": "MP %",
+    "dps": "Weapon damage per delay"
+  }
+}

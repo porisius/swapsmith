@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The Swapsmith window. Its own commands (folders, read, write) are allowed by default; dialogs and opening links are done from Rust.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,251 @@
+{
+  "_about": [
+    "The game files for each race, for the character preview. Paths are inside your FINAL FANTASY XI folder.",
+    "gear: model number N for a slot is file number (that slot's start + N) in the game's own index (VTABLE.DAT and FTABLE.DAT); each block covers the model numbers listed.",
+    "idle: files with the standing motions idl0 (legs), idl1 (arms and body) and idl2.",
+    "weapons: the same for main hand and off hand (shields are in the off-hand list). Ranged weapons aren't listed: the game hides them until you shoot. Blocks worked out from xi-model-viewer's lists (github.com/vekien/xi-model-viewer) and the game's index.",
+    "Skeleton and face paths from Vanalytics (github.com/Soverance/Vanalytics, MIT License, (c) 2026 Soverance Studios), which credits AltanaView and LandSandBoat. Gear blocks worked out from the game's index."
+  ],
+  "races": {
+    "1": {
+      "name": "Hume ♂",
+      "skeleton": "ROM/27/82",
+      "idle": ["ROM/27/82", "ROM/27/83", "ROM/27/85"],
+      "faces": [
+        "ROM/27/87", "ROM/27/88", "ROM/27/89", "ROM/27/90", "ROM/27/91", "ROM/27/92", "ROM/27/93", "ROM/27/94",
+        "ROM/27/95", "ROM/27/96", "ROM/27/97", "ROM/27/98", "ROM/27/99", "ROM/27/100", "ROM/27/101", "ROM/27/102"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 7112, "body": 7368, "hands": 7624, "legs": 7880, "feet": 8136},
+        {"models": [256, 319], "head": 63067, "body": 63131, "hands": 63195, "legs": 63259, "feet": 63323},
+        {"models": [320, 575], "head": 70927, "body": 71183, "hands": 71439, "legs": 71695, "feet": 71951},
+        {"models": [576, 607], "head": 98211, "body": 98243, "hands": 98275, "legs": 98307, "feet": 98339}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 8392},
+          {"models": [512, 639], "start": 63131},
+          {"models": [704, 895], "start": 71887},
+          {"models": [896, 969], "start": 106405}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 8904},
+          {"models": [47, 511], "start": 41199},
+          {"models": [512, 639], "start": 65947},
+          {"models": [640, 895], "start": 81359},
+          {"models": [896, 1181], "start": 104305}
+        ]
+      }
+    },
+    "2": {
+      "name": "Hume ♀",
+      "skeleton": "ROM/32/58",
+      "idle": ["ROM/32/58", "ROM/32/59", "ROM/32/61"],
+      "faces": [
+        "ROM/32/63", "ROM/32/64", "ROM/32/65", "ROM/32/66", "ROM/32/67", "ROM/32/68", "ROM/32/69", "ROM/32/70",
+        "ROM/32/71", "ROM/32/72", "ROM/32/73", "ROM/32/74", "ROM/32/75", "ROM/32/76", "ROM/32/77", "ROM/32/78"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 10288, "body": 10544, "hands": 10800, "legs": 11056, "feet": 11312},
+        {"models": [256, 319], "head": 63515, "body": 63579, "hands": 63643, "legs": 63707, "feet": 63771},
+        {"models": [320, 575], "head": 72463, "body": 72719, "hands": 72975, "legs": 73231, "feet": 73487},
+        {"models": [576, 607], "head": 98371, "body": 98403, "hands": 98435, "legs": 98467, "feet": 98499}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 11568},
+          {"models": [512, 639], "start": 63579},
+          {"models": [704, 895], "start": 73423},
+          {"models": [896, 969], "start": 106705}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 12080},
+          {"models": [47, 511], "start": 42479},
+          {"models": [512, 639], "start": 66075},
+          {"models": [640, 895], "start": 81615},
+          {"models": [896, 1181], "start": 104605}
+        ]
+      }
+    },
+    "3": {
+      "name": "Elvaan ♂",
+      "skeleton": "ROM/37/31",
+      "idle": ["ROM/37/31", "ROM/37/32", "ROM/37/34"],
+      "faces": [
+        "ROM/37/36", "ROM/37/37", "ROM/37/38", "ROM/37/39", "ROM/37/40", "ROM/37/41", "ROM/37/42", "ROM/37/43",
+        "ROM/37/44", "ROM/37/45", "ROM/37/46", "ROM/37/47", "ROM/37/48", "ROM/37/49", "ROM/37/50", "ROM/37/51"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 13464, "body": 13720, "hands": 13976, "legs": 14232, "feet": 14488},
+        {"models": [256, 319], "head": 63963, "body": 64027, "hands": 64091, "legs": 64155, "feet": 64219},
+        {"models": [320, 575], "head": 73999, "body": 74255, "hands": 74511, "legs": 74767, "feet": 75023},
+        {"models": [576, 607], "head": 98531, "body": 98563, "hands": 98595, "legs": 98627, "feet": 98659}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 14744},
+          {"models": [512, 639], "start": 64027},
+          {"models": [704, 895], "start": 74959},
+          {"models": [896, 969], "start": 107005}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 15256},
+          {"models": [47, 511], "start": 43759},
+          {"models": [512, 639], "start": 66203},
+          {"models": [640, 895], "start": 81871},
+          {"models": [896, 1181], "start": 104905}
+        ]
+      }
+    },
+    "4": {
+      "name": "Elvaan ♀",
+      "skeleton": "ROM/42/4",
+      "idle": ["ROM/42/4", "ROM/42/5", "ROM/42/7"],
+      "faces": [
+        "ROM/42/9", "ROM/42/10", "ROM/42/11", "ROM/42/12", "ROM/42/13", "ROM/42/14", "ROM/42/15", "ROM/42/16",
+        "ROM/42/17", "ROM/42/18", "ROM/42/19", "ROM/42/20", "ROM/42/21", "ROM/42/22", "ROM/42/23", "ROM/42/24"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 16640, "body": 16896, "hands": 17152, "legs": 17408, "feet": 17664},
+        {"models": [256, 319], "head": 64411, "body": 64475, "hands": 64539, "legs": 64603, "feet": 64667},
+        {"models": [320, 575], "head": 75535, "body": 75791, "hands": 76047, "legs": 76303, "feet": 76559},
+        {"models": [576, 607], "head": 98691, "body": 98723, "hands": 98755, "legs": 98787, "feet": 98819}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 17920},
+          {"models": [512, 639], "start": 64475},
+          {"models": [704, 895], "start": 76495},
+          {"models": [896, 969], "start": 107305}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 18432},
+          {"models": [47, 511], "start": 45039},
+          {"models": [512, 639], "start": 66331},
+          {"models": [640, 895], "start": 82127},
+          {"models": [896, 1181], "start": 105205}
+        ]
+      }
+    },
+    "5": {
+      "name": "Tarutaru ♂",
+      "skeleton": "ROM/46/93",
+      "idle": ["ROM/46/93", "ROM/46/94", "ROM/46/96"],
+      "faces": [
+        "ROM/46/98", "ROM/46/99", "ROM/46/100", "ROM/46/101", "ROM/46/102", "ROM/46/103", "ROM/46/104", "ROM/46/105",
+        "ROM/46/106", "ROM/46/107", "ROM/46/108", "ROM/46/109", "ROM/46/110", "ROM/46/111", "ROM/46/112", "ROM/46/113"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 19816, "body": 20072, "hands": 20328, "legs": 20584, "feet": 20840},
+        {"models": [256, 319], "head": 64859, "body": 64923, "hands": 64987, "legs": 65051, "feet": 65115},
+        {"models": [320, 575], "head": 77071, "body": 77327, "hands": 77583, "legs": 77839, "feet": 78095},
+        {"models": [576, 607], "head": 98851, "body": 98883, "hands": 98915, "legs": 98947, "feet": 98979}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 21096},
+          {"models": [512, 639], "start": 64923},
+          {"models": [704, 895], "start": 78031},
+          {"models": [896, 969], "start": 107605}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 21608},
+          {"models": [47, 511], "start": 46319},
+          {"models": [512, 639], "start": 66459},
+          {"models": [640, 895], "start": 82383},
+          {"models": [896, 1181], "start": 105505}
+        ]
+      }
+    },
+    "6": {
+      "name": "Tarutaru ♀",
+      "skeleton": "ROM/46/93",
+      "idle": ["ROM/46/93", "ROM/46/95", "ROM/46/96"],
+      "faces": [
+        "ROM/51/55", "ROM/51/56", "ROM/51/57", "ROM/51/58", "ROM/51/59", "ROM/51/60", "ROM/51/61", "ROM/51/62",
+        "ROM/51/63", "ROM/51/64", "ROM/51/65", "ROM/51/66", "ROM/51/67", "ROM/51/68", "ROM/51/69", "ROM/51/70"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 19816, "body": 20072, "hands": 20328, "legs": 20584, "feet": 20840},
+        {"models": [256, 319], "head": 64859, "body": 64923, "hands": 64987, "legs": 65051, "feet": 65115},
+        {"models": [320, 575], "head": 77071, "body": 77327, "hands": 77583, "legs": 77839, "feet": 78095},
+        {"models": [576, 607], "head": 98851, "body": 98883, "hands": 98915, "legs": 98947, "feet": 98979}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 21096},
+          {"models": [512, 639], "start": 64923},
+          {"models": [704, 895], "start": 78031},
+          {"models": [896, 969], "start": 107605}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 21608},
+          {"models": [47, 511], "start": 46319},
+          {"models": [512, 639], "start": 66459},
+          {"models": [640, 895], "start": 82383},
+          {"models": [896, 1181], "start": 105505}
+        ]
+      }
+    },
+    "7": {
+      "name": "Mithra",
+      "skeleton": "ROM/51/89",
+      "idle": ["ROM/51/89", "ROM/51/90", "ROM/51/92"],
+      "faces": [
+        "ROM/51/94", "ROM/51/95", "ROM/51/96", "ROM/51/97", "ROM/51/98", "ROM/51/99", "ROM/51/100", "ROM/51/101",
+        "ROM/51/102", "ROM/51/103", "ROM/51/104", "ROM/51/105", "ROM/51/106", "ROM/51/107", "ROM/51/108", "ROM/51/109"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 23216, "body": 23472, "hands": 23728, "legs": 23984, "feet": 24240},
+        {"models": [256, 319], "head": 65307, "body": 65371, "hands": 65435, "legs": 65499, "feet": 65563},
+        {"models": [320, 575], "head": 78607, "body": 78863, "hands": 79119, "legs": 79375, "feet": 79631},
+        {"models": [576, 607], "head": 99011, "body": 99043, "hands": 99075, "legs": 99107, "feet": 99139}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 24496},
+          {"models": [512, 639], "start": 65371},
+          {"models": [704, 895], "start": 79567},
+          {"models": [896, 969], "start": 107905}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 25008},
+          {"models": [47, 511], "start": 47599},
+          {"models": [512, 639], "start": 66587},
+          {"models": [640, 895], "start": 82639},
+          {"models": [896, 1181], "start": 105805}
+        ]
+      }
+    },
+    "8": {
+      "name": "Galka",
+      "skeleton": "ROM/56/59",
+      "idle": ["ROM/56/59", "ROM/56/60", "ROM/56/62"],
+      "faces": [
+        "ROM/56/64", "ROM/56/65", "ROM/56/66", "ROM/56/67", "ROM/56/68", "ROM/56/69", "ROM/56/70", "ROM/56/71",
+        "ROM/56/72", "ROM/56/73", "ROM/56/74", "ROM/56/75", "ROM/56/76", "ROM/56/77", "ROM/56/78", "ROM/56/79"
+      ],
+      "gear": [
+        {"models": [0, 255], "head": 26392, "body": 26648, "hands": 26904, "legs": 27160, "feet": 27416},
+        {"models": [256, 319], "head": 65755, "body": 65819, "hands": 65883, "legs": 65947, "feet": 66011},
+        {"models": [320, 575], "head": 80143, "body": 80399, "hands": 80655, "legs": 80911, "feet": 81167},
+        {"models": [576, 607], "head": 99171, "body": 99203, "hands": 99235, "legs": 99267, "feet": 99299}
+      ],
+      "weapons": {
+        "main": [
+          {"models": [0, 511], "start": 27672},
+          {"models": [512, 639], "start": 65819},
+          {"models": [704, 895], "start": 81103},
+          {"models": [896, 969], "start": 108205}
+        ],
+        "sub": [
+          {"models": [0, 46], "start": 28184},
+          {"models": [47, 511], "start": 48879},
+          {"models": [512, 639], "start": 66715},
+          {"models": [640, 895], "start": 82895},
+          {"models": [896, 1181], "start": 106105}
+        ]
+      }
+    }
+  }
+}

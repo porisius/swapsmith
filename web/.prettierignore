@@ -1,0 +1,3 @@
+# For when Prettier is run from inside this folder (it only reads the .prettierignore where it's run).
+# Data files are already laid out for reading (one entry per line).
+*.json

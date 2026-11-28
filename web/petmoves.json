@@ -1,0 +1,151 @@
+{
+  "avatars": {
+    "Alexander": ["Perfect Defense"],
+    "Atomos": ["Deconstruction", "Chronoshift"],
+    "Cait Sith": [
+      "Regal Scratch", "Mewing Lullaby", "Eerie Eye", "Level ? Holy", "Raise II", "Reraise II", "Altana's Favor",
+      "Regal Gash"
+    ],
+    "Carbuncle": [
+      "Healing Ruby", "Poison Nails", "Shining Ruby", "Glittering Ruby", "Meteorite", "Healing Ruby II", "Searing Light",
+      "Holy Mist", "Soothing Ruby", "Pacifying Ruby"
+    ],
+    "Diabolos": [
+      "Camisado", "Somnolence", "Noctoshield", "Ultimate Terror", "Dream Shroud", "Nightmare", "Nether Blast",
+      "Ruinous Omen", "Night Terror", "Pavor Nocturnus", "Blindside"
+    ],
+    "Fenrir": [
+      "Moonlit Charge", "Crescent Fang", "Lunar Cry", "Ecliptic Growl", "Lunar Roar", "Eclipse Bite", "Ecliptic Howl",
+      "Howling Moon", "Lunar Bay", "Heavenward Howl", "Impact"
+    ],
+    "Garuda": [
+      "Claw", "Aero II", "Whispering Wind", "Hastega", "Aerial Armor", "Aero IV", "Predator Claws", "Wind Blade",
+      "Aerial Blast", "Fleet Wind", "Hastega II", "Katabatic Blades"
+    ],
+    "Ifrit": [
+      "Punch", "Fire II", "Burning Strike", "Double Punch", "Crimson Howl", "Fire IV", "Flaming Crush", "Meteor Strike",
+      "Inferno", "Inferno Howl", "Conflag Strike"
+    ],
+    "Leviathan": [
+      "Barracuda Dive", "Water II", "Tail Whip", "Spring Water", "Slowga", "Water IV", "Spinning Dive", "Grand Fall",
+      "Tidal Wave", "Tidal Roar", "Soothing Current"
+    ],
+    "Odin": ["Zantetsuken"],
+    "Ramuh": [
+      "Shock Strike", "Thunder II", "Rolling Thunder", "Thunderspark", "Lightning Armor", "Thunder IV", "Chaotic Strike",
+      "Thunderstorm", "Judgment Bolt", "Shock Squall", "Volt Strike"
+    ],
+    "Shiva": [
+      "Axe Kick", "Blizzard II", "Frost Armor", "Sleepga", "Double Slap", "Blizzard IV", "Rush", "Heavenly Strike",
+      "Diamond Dust", "Diamond Storm", "Crystal Blessing"
+    ],
+    "Siren": [
+      "Welt", "Roundhouse", "Lunatic Voice", "Sonic Buffet", "Tornado II", "Wind's Blessing", "Hysteric Assault",
+      "Chinook", "Bitter Elegy", "Clarsach Call"
+    ],
+    "Titan": [
+      "Rock Throw", "Stone II", "Rock Buster", "Megalith Throw", "Earthen Ward", "Stone IV", "Mountain Buster",
+      "Geocrush", "Earthen Fury", "Earthen Armor", "Crag Throw"
+    ]
+  },
+  "jugs": {
+    "acuexfamiliar": ["Foul Waters", "Pestilent Plume"],
+    "agedangus": ["Bubble Shower", "Bubble Curtain", "Big Scissors", "Scissor Guard", "Metallic Body"],
+    "alluringhoney": ["Tickling Tendrils", "Stink Bomb", "Nectarous Deluge", "Nepenthic Plunge"],
+    "ambusherallie": ["Geist Wall", "Numbing Noise", "Nimble Snap", "Cyclotail", "Toxic Spit"],
+    "amiableroche": ["Intimidate", "Recoil Dive", "Water Wall"],
+    "amigosabotender": ["Needleshot", "??? Needles"],
+    "anklebiterjedd": ["Double Claw", "Grapple", "Spinning Top", "Filamented Hold"],
+    "antlionfamiliar": ["Sandblast", "Sandpit", "Venom Spray", "Mandibular Bite"],
+    "attentiveibuki": ["Molting Plumage", "Swooping Frenzy", "Pentapeck"],
+    "audaciousanna": ["Tail Blow", "Fireball", "Blockhead", "Brain Crush", "Infrasonics", "Secretion"],
+    "beetlefamiliar": ["Power Attack", "Hi-Freq Field", "Rhino Attack", "Rhino Guard", "Spoil"],
+    "blackbeardrandy": ["Roar", "Razor Fang", "Claw Cyclone", "Crossthrash", "Predatory Glare"],
+    "bloodclawshasr": ["Chaotic Eye", "Blaster", "Charged Whisker", "Frenzied Rage"],
+    "bloodclawshasra": ["Chaotic Eye", "Blaster", "Charged Whisker", "Frenzied Rage"],
+    "bouncingbertha": ["Sensilla Blades", "Tegmina Buffet"],
+    "brainywaluis": ["Frogkick", "Spore", "Queasyshroom", "Numbshroom", "Shakeshroom", "Silence Gas", "Dark Spore"],
+    "bugeyedbroncha": ["Geist Wall", "Numbing Noise", "Nimble Snap", "Cyclotail", "Toxic Spit"],
+    "caringkiyomaru": ["Sweeping Gouge", "Zealous Snort"],
+    "chopsueychucky": ["Sandblast", "Sandpit", "Venom Spray", "Mandibular Bite"],
+    "choralleera": ["Pecking Flurry"],
+    "coldbloodcomo": ["Tail Blow", "Fireball", "Blockhead", "Brain Crush", "Infrasonics", "Secretion"],
+    "colibrifamiliar": ["Pecking Flurry"],
+    "couriercarrie": ["Bubble Shower", "Bubble Curtain", "Big Scissors", "Scissor Guard", "Metallic Body"],
+    "crabfamiliar": ["Bubble Shower", "Bubble Curtain", "Big Scissors", "Scissor Guard", "Metallic Body"],
+    "craftyclyvonne": ["Chaotic Eye", "Blaster"],
+    "cruderaphie": ["Tortoise Stomp", "Harden Shell", "Aqua Breath"],
+    "cursedannabelle": ["Sandblast", "Sandpit", "Venom Spray", "Mandibular Bite"],
+    "dappermac": ["Wing Slap", "Beak Lunge"],
+    "daringroland": ["Back Heel", "Jettatura", "Choke Breath", "Fantod", "Hoof Volley", "Nihility Song"],
+    "dipperyuly": ["Sudden Lunge", "Spiral Spin", "Noisome Powder"],
+    "discreetlouise": ["Frogkick", "Spore", "Queasyshroom", "Numbshroom", "Shakeshroom", "Silence Gas", "Dark Spore"],
+    "droopydortwin": ["Foot Kick", "Dust Cloud", "Whirl Claws", "Wild Carrot"],
+    "eftfamiliar": ["Geist Wall", "Numbing Noise", "Nimble Snap", "Cyclotail", "Toxic Spit"],
+    "energizedsefina": ["Power Attack", "Hi-Freq Field", "Rhino Attack", "Rhino Guard", "Spoil", "Rhinowrecker"],
+    "faithfulfalcor": ["Back Heel", "Jettatura", "Choke Breath", "Fantod", "Hoof Volley", "Nihility Song"],
+    "fatsofargann": ["Suction", "Drainkiss", "Acid Mist", "TP Drainkiss"],
+    "fleetreinhard": ["Scythe Tail", "Ripper Fang", "Chomp Rush"],
+    "flowerpotben": ["Head Butt", "Dream Flower", "Wild Oats", "Leaf Dagger", "Scream"],
+    "flowerpotbill": ["Head Butt", "Dream Flower", "Wild Oats", "Leaf Dagger", "Scream"],
+    "flowerpotmerle": ["Head Butt", "Dream Flower", "Wild Oats", "Leaf Dagger", "Scream"],
+    "fluffybredo": ["Foul Waters", "Pestilent Plume"],
+    "flytrapfamiliar": ["Soporific", "Gloeosuccus", "Palsy Pollen"],
+    "funguarfamiliar": ["Frogkick", "Spore", "Queasyshroom", "Numbshroom", "Shakeshroom", "Silence Gas", "Dark Spore"],
+    "generousarthur": ["Purulent Ooze", "Corrosive Ooze"],
+    "gooeygerard": ["Purulent Ooze", "Corrosive Ooze"],
+    "gorefanghobs": ["Roar", "Razor Fang", "Claw Cyclone", "Crossthrash", "Predatory Glare"],
+    "gussyhachirobe": ["Sickle Slash", "Acid Spray", "Spider Web"],
+    "harefamiliar": ["Foot Kick", "Dust Cloud", "Whirl Claws", "Wild Carrot"],
+    "headbreakerken": ["Cursed Sphere", "Venom", "Somersault"],
+    "heraldhenry": ["Bubble Shower", "Bubble Curtain", "Big Scissors", "Scissor Guard", "Metallic Body"],
+    "hippogryphfamiliar": ["Back Heel", "Jettatura", "Choke Breath", "Fantod", "Hoof Volley", "Nihility Song"],
+    "homunculus": ["Head Butt", "Dream Flower", "Wild Oats", "Leaf Dagger", "Scream"],
+    "hurlerpercival": ["Power Attack", "Hi-Freq Field", "Rhino Attack", "Rhino Guard", "Spoil"],
+    "jovialedwin": ["Venom Shower", "Bubble Curtain", "Mega Scissors", "Scissor Guard", "Metallic Body"],
+    "keenearedsteffi": ["Foot Kick", "Dust Cloud", "Whirl Claws", "Wild Carrot"],
+    "lefthandedyoko": ["Infected Leech", "Gloom Spray"],
+    "lifedrinkerlars": ["Double Claw", "Grapple", "Spinning Top", "Filamented Hold"],
+    "lizardfamiliar": ["Tail Blow", "Fireball", "Blockhead", "Brain Crush", "Infrasonics", "Secretion"],
+    "luckylulush": ["Foot Kick", "Whirl Claws", "Snow Cloud", "Wild Carrot"],
+    "lullabymelodia": ["Lamb Chop", "Rage", "Sheep Charge", "Sheep Song"],
+    "lynxfamiliar": ["Chaotic Eye", "Blaster", "Charged Whisker", "Frenzied Rage"],
+    "mailbusterceta": ["Cursed Sphere", "Venom", "Somersault"],
+    "mailbustercetas": ["Cursed Sphere", "Venom", "Somersault"],
+    "mayflyfamiliar": ["Cursed Sphere", "Venom", "Somersault"],
+    "mitefamiliar": ["Double Claw", "Grapple", "Spinning Top", "Filamented Hold"],
+    "mosquitofamiliar": ["Infected Leech", "Gloom Spray"],
+    "nurserynazuna": ["Lamb Chop", "Rage", "Sheep Charge", "Sheep Song"],
+    "panzergalahad": ["Power Attack", "Hi-Freq Field", "Rhino Attack", "Rhino Guard", "Spoil"],
+    "ponderingpeter": ["Foot Kick", "Dust Cloud", "Whirl Claws", "Wild Carrot"],
+    "portercrabfamiliar": ["Venom Shower", "Bubble Curtain", "Mega Scissors", "Scissor Guard", "Metallic Body"],
+    "prestojulio": ["Soporific", "Gloeosuccus", "Palsy Pollen"],
+    "redolentcandi": ["Tickling Tendrils", "Stink Bomb", "Nectarous Deluge", "Nepenthic Plunge"],
+    "rhymingshizuna": ["Lamb Chop", "Rage", "Sheep Charge", "Sheep Song"],
+    "sabersiravarde": ["Roar", "Razor Fang", "Claw Cyclone", "Crossthrash", "Predatory Glare"],
+    "scissorlegxerin": ["Sensilla Blades", "Tegmina Buffet"],
+    "sharpwithermes": ["Head Butt", "Dream Flower", "Wild Oats", "Leaf Dagger", "Scream"],
+    "sheepfamiliar": ["Lamb Chop", "Rage", "Sheep Charge", "Sheep Song"],
+    "shellbusterorob": ["Cursed Sphere", "Venom", "Somersault"],
+    "slimefamiliar": ["Fluid Toss", "Fluid Spread", "Digest"],
+    "spiderfamiliar": ["Sickle Slash", "Acid Spray", "Spider Web"],
+    "stalwartangelina": ["Disembowel", "Extirpating Salvo"],
+    "submergediyo": ["Wing Slap", "Beak Lunge"],
+    "sultrypatrice": ["Fluid Toss", "Fluid Spread", "Digest"],
+    "sunburstmalfik": ["Bubble Shower", "Bubble Curtain", "Big Scissors", "Scissor Guard", "Metallic Body"],
+    "surgingstorm": ["Wing Slap", "Beak Lunge"],
+    "suspiciousalice": ["Geist Wall", "Numbing Noise", "Nimble Snap", "Cyclotail", "Toxic Spit"],
+    "sweetcaroline": ["Head Butt", "Wild Oats", "Leaf Dagger", "Scream"],
+    "swiftsieghard": ["Scythe Tail", "Ripper Fang", "Chomp Rush"],
+    "swoopingzhivago": ["Molting Plumage", "Swooping Frenzy", "Pentapeck"],
+    "threestarlynn": ["Sudden Lunge", "Spiral Spin", "Noisome Powder"],
+    "tigerfamiliar": ["Roar", "Razor Fang", "Claw Cyclone", "Crossthrash", "Predatory Glare"],
+    "turbidtoloi": ["Intimidate", "Recoil Dive", "Water Wall"],
+    "vivaciousgaston": ["Chaotic Eye", "Blaster", "Charged Whisker", "Frenzied Rage"],
+    "vivaciousvickie": ["Sweeping Gouge", "Zealous Snort"],
+    "voraciousaudrey": ["Soporific", "Gloeosuccus", "Palsy Pollen"],
+    "warlikepatrick": ["Tail Blow", "Fireball", "Blockhead", "Brain Crush", "Infrasonics", "Secretion"],
+    "weevilfamiliar": ["Disembowel", "Extirpating Salvo"],
+    "yellowbeetlefamiliar": ["Power Attack", "Hi-Freq Field", "Rhino Attack", "Rhino Guard", "Spoil", "Rhinowrecker"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "swapsmith",
+  "private": true,
+  "description": "Gear sets and macros for GearSwap, Mote-Libs and LuAshitacast",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "format": "prettier --write web/*.js web/index.html tests/*.mjs && cargo fmt --manifest-path src-tauri/Cargo.toml",
+    "check-format": "prettier --check web/*.js web/index.html tests/*.mjs && cargo fmt --manifest-path src-tauri/Cargo.toml --check"
+  },
+  "devDependencies": {
+    "fengari": "0.1.5",
+    "playwright": "1.63.0",
+    "prettier": "3.8.1"
+  }
+}

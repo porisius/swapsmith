@@ -1,0 +1,66 @@
+{
+  "_read_me": [
+    "Every number Swapsmith uses to rank food (and later medicines). Gear weights are in weights.json; these are kept apart.",
+    "A food's score is the sum, over its stats, of (stat amount × weight), at your level (food % bonuses are worked out up to their cap first).",
+    "Each food role either borrows the weights of a kind of gear set (from: the set's name, as in weights.json, or your own changes to that set in your file), or has weights of its own.",
+    "plus: weights added on top of the borrowed ones, for what matters over a whole fight more than in one action (MP for casters).",
+    "jobs: which jobs see the role in the Food window. The first role listed for a job opens first.",
+    "Stat names are the ones listed under statNames in weights.json. Change a number here, reload, and the ranking follows. Keep the file valid JSON."
+  ],
+  "food": {
+    "melee": {
+      "name": "Melee (TP)",
+      "jobs": "WAR MNK THF PLD DRK BST SAM NIN DRG BLU DNC RUN PUP COR BRD RDM",
+      "from": "engaged",
+      "why": "Food for fighting: the same weights as your engaged set."
+    },
+    "ws": {
+      "name": "Weapon skills",
+      "jobs": "WAR MNK THF PLD DRK BST SAM NIN DRG BLU DNC RUN PUP COR RNG",
+      "from": "precast.WS",
+      "why": "Food for weapon skill damage: the same weights as your weapon skill set."
+    },
+    "ranged": {
+      "name": "Ranged",
+      "jobs": "RNG COR",
+      "from": "midcast.RA",
+      "why": "Food for shooting: the same weights as your ranged attack set."
+    },
+    "tank": {
+      "name": "Tanking",
+      "jobs": "PLD RUN NIN",
+      "weights": {
+        "Enmity": 3,
+        "HP": 0.12,
+        "VIT": 1,
+        "Defense": 0.25,
+        "Evasion": 0.6,
+        "Magic defense bonus": 2,
+        "Magic evasion": 0.5,
+        "Accuracy": 0.2
+      },
+      "why": "Holding hate and staying up: Enmity most, then magic defense, VIT and evasion; HP and Defense a little; some Accuracy so hits land."
+    },
+    "nuke": {
+      "name": "Nuking",
+      "jobs": "BLM RDM SCH GEO",
+      "from": "midcast.Elemental Magic",
+      "plus": {"MP": 0.06},
+      "why": "Food for nukes: your elemental magic set's weights, plus MP, which lasts the whole fight."
+    },
+    "cure": {
+      "name": "Healing",
+      "jobs": "WHM RDM SCH",
+      "from": "midcast.Cure",
+      "plus": {"MP": 0.08},
+      "why": "Food for healers: your Cure set's weights, plus MP (healers run dry first)."
+    },
+    "enf": {
+      "name": "Enfeebling",
+      "jobs": "RDM BLM SCH WHM",
+      "from": "midcast.Enfeebling Magic",
+      "plus": {"MP": 0.04},
+      "why": "Food for enfeebling: your enfeebling magic set's weights, plus a little MP."
+    }
+  }
+}

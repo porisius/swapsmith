@@ -1,0 +1,13 @@
+# build output
+src-tauri/target/
+# Tauri writes these on each build
+src-tauri/gen/
+# test tools (npm install)
+node_modules/
+test-results/
+# local copies
+_backup*/
+*.zip
+# never commit game files
+*.DAT
+*.dat
