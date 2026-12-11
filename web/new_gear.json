@@ -1,0 +1,284 @@
+{
+  "about": "New gear from each game update, found by comparing that update's item names with the one before it (Mogsafe's item_names table). 'pending' items wait for Windower's item data; scripts/update-gear.mjs then adds them to items.json and marks them 'added'. The app shows a heads-up for updates you haven't dismissed.",
+  "updated": "2026-12-11",
+  "releases": [
+    {
+      "release": "30261102_0",
+      "label": "November 2026 update",
+      "firstSeen": "2026-11-10",
+      "source": "Mogsafe item_names",
+      "items": [
+        {
+          "id": 18889,
+          "name": "Momiji Uchiwa",
+          "slots": 3,
+          "jobs": 8388606,
+          "level": 1,
+          "ilvl": 0,
+          "status": "added"
+        }
+      ]
+    },
+    {
+      "release": "30261204_0",
+      "label": "December 2026 update",
+      "firstSeen": "2026-12-10",
+      "source": "Mogsafe item_names; slots and jobs from LandSandBoat PR #12063",
+      "items": [
+        {
+          "id": 24313,
+          "name": "Nero Armet",
+          "slots": 16,
+          "jobs": 20866,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Spell interruption rate down 11%",
+            "Set: Subtle Blow+"
+          ]
+        },
+        {
+          "id": 24314,
+          "name": "Nero Breastplate",
+          "slots": 32,
+          "jobs": 20866,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Subtle Blow+"
+          ]
+        },
+        {
+          "id": 24315,
+          "name": "Nero Gauntlets",
+          "slots": 64,
+          "jobs": 20866,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Subtle Blow+"
+          ]
+        },
+        {
+          "id": 24316,
+          "name": "Nero Hose",
+          "slots": 128,
+          "jobs": 20866,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Physical damage limit +5%",
+            "Set: Subtle Blow+"
+          ]
+        },
+        {
+          "id": 24317,
+          "name": "Nero Leggings",
+          "slots": 256,
+          "jobs": 20866,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Resistance to all status ailments +10",
+            "Set: Subtle Blow+"
+          ]
+        },
+        {
+          "id": 24323,
+          "name": "Caligo Mask",
+          "slots": 16,
+          "jobs": 4989508,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Auto-Regen+"
+          ]
+        },
+        {
+          "id": 24324,
+          "name": "Caligo Harness",
+          "slots": 32,
+          "jobs": 4989508,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Regen+"
+          ]
+        },
+        {
+          "id": 24325,
+          "name": "Caligo Gloves",
+          "slots": 64,
+          "jobs": 4989508,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Regen+"
+          ]
+        },
+        {
+          "id": 24326,
+          "name": "Caligo Brais",
+          "slots": 128,
+          "jobs": 4989508,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Regen+"
+          ]
+        },
+        {
+          "id": 24327,
+          "name": "Caligo Boots",
+          "slots": 256,
+          "jobs": 4989508,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Inquartata+5",
+            "Set: Regen+"
+          ]
+        },
+        {
+          "id": 24333,
+          "name": "Rayless Visor",
+          "slots": 16,
+          "jobs": 133120,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Enmity-"
+          ]
+        },
+        {
+          "id": 24334,
+          "name": "Rayless Jerkin",
+          "slots": 32,
+          "jobs": 133120,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Enmity-"
+          ]
+        },
+        {
+          "id": 24335,
+          "name": "Rayless Bracers",
+          "slots": 64,
+          "jobs": 133120,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Enmity-"
+          ]
+        },
+        {
+          "id": 24336,
+          "name": "Rayless Braccae",
+          "slots": 128,
+          "jobs": 133120,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Enmity-"
+          ]
+        },
+        {
+          "id": 24337,
+          "name": "Rayless Socks",
+          "slots": 256,
+          "jobs": 133120,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Enmity-"
+          ]
+        },
+        {
+          "id": 24343,
+          "name": "Slate Beret",
+          "slots": 16,
+          "jobs": 3245112,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Refresh+"
+          ]
+        },
+        {
+          "id": 24344,
+          "name": "Slate Frock",
+          "slots": 32,
+          "jobs": 3245112,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Refresh+"
+          ]
+        },
+        {
+          "id": 24345,
+          "name": "Slate Mitts",
+          "slots": 64,
+          "jobs": 3245112,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Refresh+"
+          ]
+        },
+        {
+          "id": 24346,
+          "name": "Slate Slops",
+          "slots": 128,
+          "jobs": 3245112,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Refresh+"
+          ]
+        },
+        {
+          "id": 24347,
+          "name": "Slate Clogs",
+          "slots": 256,
+          "jobs": 3245112,
+          "level": 99,
+          "ilvl": 119,
+          "status": "added",
+          "review": [
+            "Set: Refresh+"
+          ]
+        },
+        {
+          "id": 18835,
+          "name": "Starlight Harp",
+          "slots": 4,
+          "jobs": 8388606,
+          "level": 1,
+          "ilvl": 0,
+          "status": "added"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // bump with each release so browsers don't serve old data files
-const APPV = '176';
+const APPV = '178';
 ('use strict');
 /* Swapsmith — GearSwap / Mote-Libs / LuAshitacast gear set editor */
 
@@ -20383,6 +20383,63 @@ function useUpgrade(r) {
   if (!st) return;
   st.gear[r.slot] = { name: r.item.n, dirty: true };
 }
+// ---------- new gear heads-up ----------
+// new_gear.json lists each game update's new gear (scripts/update-gear.mjs keeps it up to date). Until you dismiss an
+// update, a card says what's new and which items can't be ranked yet because their stats aren't in the item list.
+const NEWGEAR_SEEN = 'swapsmith.newgear.seen';
+async function showNewGear() {
+  let q, seen;
+  try {
+    q = await (await fetch('new_gear.json?v=' + APPV)).json();
+  } catch (e) {
+    return;
+  }
+  try {
+    seen = JSON.parse(localStorage.getItem(NEWGEAR_SEEN) || '[]');
+  } catch (e) {
+    seen = [];
+  }
+  const rels = (q.releases || []).filter(r => r.items && r.items.length && !seen.includes(r.release));
+  const box = $('#newGear');
+  if (!rels.length || !box) return;
+  const jobsOf = bits => {
+    const js = JOBS.filter(j => (bits >> jobId(j)) & 1);
+    return js.length === JOBS.length ? 'All jobs' : js.join(' ');
+  };
+  const html = rels
+    .map(r => {
+      // pieces of one set (Nero Armet, Nero Hose...) share a line
+      const groups = new Map();
+      for (const it of r.items) {
+        const first = it.name.split(' ')[0];
+        const key = r.items.filter(x => x.name.split(' ')[0] === first).length > 1 ? first + ' set' : it.name;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(it);
+      }
+      const lis = [...groups]
+        .map(([name, its]) => {
+          const pending = its.some(it => it.status !== 'added');
+          return `<li><b>${esc(name)}</b>${its.length > 1 ? ` (${its.length})` : ''}${pending ? '<span class="ng-pending">stats pending</span>' : ''}<div class="ng-jobs">${esc(jobsOf(its[0].jobs))}${its[0].level ? ' · Lv ' + its[0].level : ''}${its[0].ilvl ? ' · i' + its[0].ilvl : ''}</div></li>`;
+        })
+        .join('');
+      return `<h4>New gear: ${esc(r.label || r.release)}</h4><ul>${lis}</ul>`;
+    })
+    .join('');
+  const anyPending = rels.some(r => r.items.some(it => it.status !== 'added'));
+  box.innerHTML =
+    html +
+    (anyPending
+      ? '<p class="ng-fine">Items marked “stats pending” aren’t in the item list yet, so they won’t be suggested. They’ll appear once their stats are added.</p>'
+      : '<p class="ng-fine">These are in the item list now, so suggestions can use them.</p>') +
+    '<div class="ng-btns"><button type="button" id="newGearOk">Got it</button></div>';
+  box.hidden = false;
+  $('#newGearOk').onclick = () => {
+    box.hidden = true;
+    try {
+      localStorage.setItem(NEWGEAR_SEEN, JSON.stringify(seen.concat(rels.map(r => r.release))));
+    } catch (e) {}
+  };
+}
 // ---------- boot ----------
 if (typeof document !== 'undefined')
   (async function () {
@@ -20418,4 +20475,5 @@ if (typeof document !== 'undefined')
     renderAll();
     renderFiles();
     if (G() && !UI.seenWelcome) openWelcome();
+    showNewGear();
   })();

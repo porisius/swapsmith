@@ -3053,6 +3053,49 @@
     background: var(--line, #8884);
     margin: 4px 6px;
   }
+  #newGear {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: min(380px, calc(100% - 32px));
+    max-height: 60vh;
+    overflow: auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+    padding: 12px 14px;
+    font-size: 13px;
+    z-index: 25;
+  }
+  #newGear h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+  }
+  #newGear ul {
+    margin: 4px 0 8px;
+    padding-left: 18px;
+  }
+  #newGear li {
+    margin: 2px 0;
+  }
+  #newGear .ng-jobs,
+  #newGear .ng-fine {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #newGear .ng-pending {
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  #newGear .ng-btns {
+    display: flex;
+    justify-content: flex-end;
+  }
   #toast {
     position: fixed;
     left: 50%;
@@ -3738,5 +3781,6 @@
   </div>
 </div>
 <div id="toast" hidden></div>
+<div id="newGear" role="status" hidden></div>
 <script src="desktop-bridge.js"></script>
-<script src="app.js?v=176"></script>
+<script src="app.js?v=178"></script>

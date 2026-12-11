@@ -58,6 +58,29 @@ cargo tauri build
 - **Blank or flickering window on Linux** (some NVIDIA setups): start it with `WEBKIT_DISABLE_DMABUF_RENDERER=1 swapsmith`.
 - **Zoom:** Ctrl + and Ctrl - zoom, like a browser.
 
+## New gear after a game update
+
+Square Enix patches FFXI about once a month, and some patches add gear. `web/new_gear.json` lists each update's new
+items, and the app shows a "New gear" card until you click "Got it".
+
+1. **Find the new items** (patch day or the day after): compare the new release's item names with the previous
+   release's in Mogsafe's `item_names` table, and add any new equipment to `web/new_gear.json` as `"pending"`.
+   LandSandBoat's update PR usually has their slots and jobs the same day (`sql/item_equipment.sql`; Swapsmith's job
+   bits are LandSandBoat's shifted left by one).
+2. **Add them once Windower has them** (usually a few days later, when Windower updates `res/items.lua` and
+   `res/item_descriptions.lua`):
+   ```
+   node scripts/update-gear.mjs "<your Windower4 folder>"
+   ```
+   The folder is the one with `Windower.exe` and `res/` in it, such as `C:\Program Files (x86)\Windower4` on Windows or
+   the Windower4 folder inside your Wine prefix on Linux.
+   It adds each pending item to `items.json` and `descs.json`, reads its stats from the description, marks it
+   `"added"` and bumps `APPV`. Lines it couldn't turn into stats (set bonuses, latent effects, effects written in
+   words) are printed and kept under `"review"` in `new_gear.json`. Use `--dry-run` to see what it would do.
+
+The description-to-stats table is `scripts/stat-labels.json`, learned from the items already in `items.json`. It
+rebuilds 91% of the existing items' stats exactly, including all 20 pieces of the August 2026 armor.
+
 ## Automatic checks and builds (GitHub Actions)
 
 Every push and pull request runs `.github/workflows/ci.yml`:
